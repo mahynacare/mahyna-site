@@ -4,124 +4,468 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mahyna — Saúde Feminina Premium</title>
-<meta name="description" content="Mahyna — Saúde Feminina Premium. Onde o cuidado tem alma. Santo André/SP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{
---bg:#F8F6F3;
---rose:#EDE3DC;
---olive:#7A8471;
---olive-dark:#66705E;
---terracotta:#B77962;
---text:#2F2D2A;
---white:#fff;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-.container{width:min(1180px,92%);margin:auto}
-header{padding:24px 0;position:sticky;top:0;background:rgba(248,246,243,.95);backdrop-filter:blur(10px)}
-nav{display:flex;justify-content:space-between;align-items:center}
-.logo{font-family:"Playfair Display",serif;font-size:2rem}
-.menu a{text-decoration:none;color:var(--text);margin-left:24px}
-.hero{padding:120px 0;text-align:center;background:linear-gradient(to bottom,var(--bg),var(--rose))}
-.hero h1{font-family:"Playfair Display",serif;font-size:clamp(2.6rem,6vw,5rem);max-width:900px;margin:auto}
-.hero p{max-width:760px;margin:24px auto;font-size:1.1rem}
-.btn{display:inline-block;background:var(--olive-dark);color:#fff;padding:16px 30px;border-radius:40px;text-decoration:none;font-weight:600}
-section{padding:90px 0}
-h2{font-family:"Playfair Display",serif;font-size:2.5rem;margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
-.card{background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
-.card h3{margin-bottom:10px;font-family:"Playfair Display",serif}
-.alt{background:var(--rose)}
-.cta{text-align:center}
-footer{padding:40px 0;text-align:center;background:#efe8e1}
-.whatsapp{
-position:fixed;right:20px;bottom:20px;
-background:#25D366;color:#fff;text-decoration:none;
-padding:14px 18px;border-radius:999px;font-weight:600;
-box-shadow:0 10px 30px rgba(0,0,0,.15)
-}
+  :root{
+    --off-white:#FAF6F1;
+    --nude:#E8D5CB;
+    --terracotta:#C97D60;
+    --terracotta-deep:#B5654A;
+    --graphite:#3A3A38;
+    --olive:#8A9883;
+    --line:#EDE3DA;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--off-white);
+    color:var(--graphite);
+    font-weight:300;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    letter-spacing:0.5px;
+    color:var(--graphite);
+  }
+
+  .container{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(250,246,241,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 32px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:26px;
+    font-weight:600;
+    letter-spacing:2px;
+  }
+  .nav-cta{
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    color:var(--terracotta-deep);
+    text-decoration:none;
+    border:1px solid var(--terracotta-deep);
+    padding:10px 22px;
+    border-radius:2px;
+    transition:all 0.3s ease;
+  }
+  .nav-cta:hover{
+    background:var(--terracotta-deep);
+    color:var(--off-white);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:140px 32px 80px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-20%;
+    right:-15%;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle, var(--nude) 0%, rgba(232,213,203,0) 70%);
+    opacity:0.6;
+    z-index:0;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-25%;
+    left:-15%;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, var(--olive) 0%, rgba(138,152,131,0) 70%);
+    opacity:0.18;
+    z-index:0;
+  }
+  .hero-content{
+    position:relative;
+    z-index:1;
+    max-width:760px;
+    animation:fadeUp 1.1s ease both;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--terracotta-deep);
+    margin-bottom:24px;
+    display:inline-block;
+    font-weight:400;
+  }
+  .hero h1{
+    font-size:clamp(40px, 6vw, 68px);
+    line-height:1.25;
+    margin-bottom:28px;
+    font-style:italic;
+  }
+  .hero p.sub{
+    font-size:18px;
+    color:var(--graphite);
+    opacity:0.75;
+    max-width:540px;
+    margin:0 auto 44px;
+    font-weight:300;
+  }
+
+  .btn-primary{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:var(--terracotta-deep);
+    color:var(--off-white);
+    text-decoration:none;
+    padding:18px 40px;
+    font-size:14px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    border-radius:2px;
+    transition:all 0.35s ease;
+    box-shadow:0 8px 24px rgba(181,101,74,0.25);
+  }
+  .btn-primary:hover{
+    background:#9f5841;
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(181,101,74,0.35);
+  }
+  .btn-primary svg{width:18px;height:18px;}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(24px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* ---------- SECTION GENERAL ---------- */
+  section{
+    padding:110px 0;
+  }
+  .section-label{
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--olive);
+    margin-bottom:18px;
+    display:block;
+  }
+  .section-title{
+    font-size:clamp(32px, 4vw, 46px);
+    line-height:1.3;
+    margin-bottom:28px;
+    font-style:italic;
+  }
+
+  /* ---------- PILARES ---------- */
+  .pilares{
+    background:var(--nude);
+    text-align:center;
+  }
+  .pilares .container{max-width:760px;}
+  .pilares p{
+    font-size:17px;
+    margin-bottom:22px;
+    opacity:0.85;
+  }
+  .pilares p:last-of-type{margin-bottom:0;}
+
+  /* ---------- SERVICES ---------- */
+  .services-intro{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 70px;
+  }
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--off-white);
+    padding:48px 44px;
+    transition:background 0.4s ease;
+  }
+  .service-card:hover{
+    background:var(--nude);
+  }
+  .service-card h3{
+    font-size:25px;
+    margin-bottom:14px;
+    font-weight:500;
+  }
+  .service-card p{
+    font-size:15px;
+    line-height:1.7;
+    opacity:0.78;
+    font-weight:300;
+  }
+  .service-num{
+    font-family:'Cormorant Garamond',serif;
+    font-size:14px;
+    color:var(--terracotta);
+    letter-spacing:2px;
+    display:block;
+    margin-bottom:16px;
+  }
+
+  /* ---------- DIFERENCIAL ---------- */
+  .diferencial{
+    background:var(--graphite);
+    color:var(--off-white);
+  }
+  .diferencial .section-label{color:var(--terracotta);}
+  .diferencial .section-title{color:var(--off-white); text-align:center;}
+  .diferencial-intro{text-align:center; max-width:600px; margin:0 auto;}
+
+  .dif-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:48px;
+    margin-top:70px;
+  }
+  .dif-item{
+    text-align:center;
+    padding:0 12px;
+  }
+  .dif-icon{
+    width:56px;height:56px;
+    margin:0 auto 26px;
+    border:1px solid var(--terracotta);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .dif-icon svg{width:24px;height:24px; stroke:var(--terracotta);}
+  .dif-item h3{
+    color:var(--off-white);
+    font-size:24px;
+    margin-bottom:14px;
+  }
+  .dif-item p{
+    font-size:15px;
+    opacity:0.65;
+    font-weight:300;
+    line-height:1.7;
+  }
+
+  /* ---------- FECHAMENTO ---------- */
+  .fechamento{
+    text-align:center;
+    background:linear-gradient(180deg, var(--off-white) 0%, var(--nude) 100%);
+  }
+  .fechamento .container{max-width:680px;}
+  .fechamento h2{
+    font-size:clamp(34px, 5vw, 52px);
+    font-style:italic;
+    margin-bottom:40px;
+    line-height:1.35;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    padding:40px 32px;
+    background:var(--graphite);
+    color:var(--off-white);
+    opacity:0.7;
+    font-size:13px;
+    letter-spacing:0.5px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:768px){
+    .services-grid{grid-template-columns:1fr;}
+    .dif-grid{grid-template-columns:1fr; gap:44px;}
+    section{padding:80px 0;}
+    .nav-inner{padding:16px 24px;}
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* Focus visibility */
+  a:focus-visible{
+    outline:2px solid var(--terracotta-deep);
+    outline-offset:3px;
+  }
 </style>
 </head>
 <body>
 
-<header>
-<div class="container">
 <nav>
-<div class="logo">Mahyna</div>
-<div class="menu">
-<a href="#sobre">Sobre</a>
-<a href="#servicos">Serviços</a>
-<a href="#diferenciais">Diferenciais</a>
-<a href="#contato">Contato</a>
-</div>
+  <div class="nav-inner">
+    <span class="logo">Mahyna</span>
+    <a class="nav-cta" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">Agendar</a>
+  </div>
 </nav>
-</div>
-</header>
 
+<!-- HERO -->
 <section class="hero">
-<div class="container">
-<h1>Sua saúde, sua beleza e sua essência cuidadas com a atenção que você merece.</h1>
-<p>Na Mahyna, cada atendimento é pensado para acolher a mulher em todas as suas fases, unindo ciência, tecnologia e cuidado humanizado em uma experiência verdadeiramente personalizada.</p>
-<a class="btn" href="https://wa.me/5511958253691?text=Olá!%20Conheci%20a%20Mahyna%20e%20gostaria%20de%20agendar%20uma%20experiência%20exclusiva." target="_blank">Agendar uma Experiência Exclusiva</a>
-</div>
+  <div class="hero-content">
+    <span class="eyebrow">Saúde Feminina Premium</span>
+    <h1>Mahyna — onde o cuidado tem alma.</h1>
+    <p class="sub">Saúde, estética e bem-estar feminino em um espaço pensado para acolher cada fase da sua jornada — com ciência, sensibilidade e excelência.</p>
+    <a class="btn-primary" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.8-.4-1.7-1-2.4-1.8-.6-.7-1.1-1.5-1.4-2.2-.1-.3 0-.4.2-.6.2-.2.4-.4.6-.6.2-.2.2-.4.1-.6-.1-.3-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4-.5 0-1 .1-1.4.5-1.6 1.6-.9 3.6.4 5.2 1.9 2.4 4.3 3.9 7.2 4.4.9.2 1.7.1 2.3-.1.7-.2 1.6-1 1.8-1.8.2-.7.1-1.4 0-1.5-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5-1.3c1.4.8 3.2 1.3 5 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.4.9.9-3.3-.2-.3C3.7 14.5 3.2 13 3.2 11.4 3.2 6.8 7.1 3 12 3s8.8 3.8 8.8 8.5-4 8.7-8.8 8.7z"/></svg>
+      Agendar uma Experiência Exclusiva
+    </a>
+  </div>
 </section>
 
-<section id="sobre">
-<div class="container">
-<h2>Onde o cuidado tem alma.</h2>
-<p>A Mahyna nasceu para ser um refúgio contemporâneo para a mulher moderna. Um espaço onde saúde, bem-estar, autoestima e acolhimento coexistem de forma harmoniosa.</p>
-<br>
-<p>Acreditamos que toda mulher merece ser ouvida, compreendida e cuidada de forma única, respeitando sua história, seus ciclos e suas necessidades.</p>
-</div>
+<!-- PILARES -->
+<section class="pilares">
+  <div class="container">
+    <span class="section-label">Nossos pilares</span>
+    <h2 class="section-title">O cuidado entre amigas, com ciência.</h2>
+    <p>A Mahyna nasceu para ser mais do que uma clínica — é um refúgio. Um espaço onde a mulher é vista em sua totalidade, em todas as fases: da busca por autocuidado e estética à maternidade, da saúde íntima ao bem-estar emocional.</p>
+    <p>Aqui, unimos tecnologia de ponta, conhecimento técnico aprofundado e um olhar humano e atento. Porque cuidar de você vai muito além de procedimentos — é sobre presença, escuta e respeito ao seu tempo.</p>
+  </div>
 </section>
 
-<section id="servicos" class="alt">
-<div class="container">
-<h2>Experiências pensadas para cada fase da sua jornada</h2>
-<div class="grid">
-<div class="card"><h3>Estética Facial e Corporal</h3><p>Protocolos personalizados para realçar sua beleza natural com segurança e sofisticação.</p></div>
-<div class="card"><h3>Saúde Feminina</h3><p>Consulta de enfermagem integrativa com olhar amplo para sua saúde e qualidade de vida.</p></div>
-<div class="card"><h3>Cuidado Materno-Infantil</h3><p>Consultoria de amamentação e educação perinatal para uma maternidade mais segura e leve.</p></div>
-<div class="card"><h3>Fotobiomodulação</h3><p>Tecnologia avançada para regeneração celular e promoção da saúde.</p></div>
-<div class="card"><h3>Pós-Operatório & Taping</h3><p>Recuperação com conforto, suporte especializado e atenção individualizada.</p></div>
-<div class="card"><h3>Depilação a Laser</h3><p>Liberdade, praticidade e tecnologia para sua rotina.</p></div>
-<div class="card"><h3>Massagem Terapêutica</h3><p>Relaxamento profundo, equilíbrio físico e bem-estar duradouro.</p></div>
-<div class="card"><h3>Body Piercing</h3><p>Perfurações seguras, elegantes e realizadas com técnica e biossegurança.</p></div>
-</div>
-</div>
+<!-- SERVIÇOS -->
+<section class="servicos">
+  <div class="container">
+    <div class="services-intro">
+      <span class="section-label">Protocolos & serviços</span>
+      <h2 class="section-title">Cada cuidado, no seu tempo.</h2>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">Estética</span>
+        <h3>Estética Facial e Corporal</h3>
+        <p>Tratamentos que realçam sua beleza natural, devolvendo viço, firmeza e autoconfiança — com técnicas seguras e resultados visíveis.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">Enfermagem</span>
+        <h3>Saúde Feminina</h3>
+        <p>Um cuidado completo e acolhedor com sua saúde íntima e hormonal, com escuta atenta e orientações personalizadas para cada fase da sua vida.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">Materno-infantil</span>
+        <h3>Amamentação & Educação Perinatal</h3>
+        <p>Suporte especializado para a gestação, parto e amamentação, trazendo segurança e tranquilidade para você viver a maternidade com mais leveza.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">Tecnologia</span>
+        <h3>Fotobiomodulação</h3>
+        <p>Tecnologia de regeneração celular que acelera a recuperação, reduz inflamações e potencializa resultados estéticos e terapêuticos.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">Recuperação</span>
+        <h3>Pós-Operatório & Taping</h3>
+        <p>Cuidados especializados para sua recuperação, aliando técnicas de drenagem e bandagem terapêutica para mais conforto e resultados.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">Liberdade</span>
+        <h3>Depilação a Laser</h3>
+        <p>Praticidade e tecnologia avançada para uma pele lisa, com segurança e conforto em cada sessão.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">Equilíbrio</span>
+        <h3>Massagem Terapêutica</h3>
+        <p>Momentos de pausa e reconexão com você mesma, aliviando tensões e promovendo equilíbrio para corpo e mente.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">Expressão</span>
+        <h3>Bodypiercing</h3>
+        <p>Procedimentos realizados com técnica, biossegurança e delicadeza, para expressar sua individualidade com total confiança.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="diferenciais">
-<div class="container">
-<h2>O diferencial Mahyna</h2>
-<div class="grid">
-<div class="card"><h3>Atendimento Centrado na Mulher</h3><p>Cada cuidado é personalizado para sua realidade e seus objetivos.</p></div>
-<div class="card"><h3>Ambiente Premium</h3><p>Privacidade, conforto e acolhimento em todos os detalhes.</p></div>
-<div class="card"><h3>Ciência com Afeto</h3><p>Tecnologia, evidência científica e sensibilidade caminhando juntas.</p></div>
-</div>
-</div>
+<!-- DIFERENCIAL -->
+<section class="diferencial">
+  <div class="container">
+    <span class="section-label" style="text-align:center; display:block;">O diferencial Mahyna</span>
+    <h2 class="section-title">O que nos torna únicas.</h2>
+
+    <div class="dif-grid">
+      <div class="dif-item">
+        <div class="dif-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Atendimento centrado na mulher</h3>
+        <p>Cada consulta é única. Aqui, você é ouvida, compreendida e cuidada de forma individual — sem pressa, sem julgamentos.</p>
+      </div>
+      <div class="dif-item">
+        <div class="dif-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>Ambiente premium</h3>
+        <p>Um espaço pensado nos mínimos detalhes para proporcionar conforto, privacidade e uma experiência sensorial completa.</p>
+      </div>
+      <div class="dif-item">
+        <div class="dif-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <h3>Ciência com afeto</h3>
+        <p>Protocolos baseados em evidências, conduzidos com a sensibilidade de quem entende que cuidar é, antes de tudo, um ato de amor.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section id="contato" class="cta">
-<div class="container">
-<h2>Há momentos em que cuidar de si mesma deixa de ser um luxo e se torna uma necessidade.</h2>
-<p>Permita-se viver uma experiência onde saúde, bem-estar e acolhimento caminham lado a lado.</p>
-<br>
-<a class="btn" href="https://wa.me/5511958253691?text=Olá!%20Gostaria%20de%20agendar%20um%20atendimento%20na%20Mahyna." target="_blank">Quero Agendar Meu Atendimento</a>
-</div>
+<!-- FECHAMENTO -->
+<section class="fechamento">
+  <div class="container">
+    <span class="section-label">Seu momento começa aqui</span>
+    <h2>Você merece um tempo só seu.<br>Dê o primeiro passo — por você, para você.</h2>
+    <a class="btn-primary" href="https://wa.me/55XXXXXXXXXXX" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.8-.4-1.7-1-2.4-1.8-.6-.7-1.1-1.5-1.4-2.2-.1-.3 0-.4.2-.6.2-.2.4-.4.6-.6.2-.2.2-.4.1-.6-.1-.3-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4-.5 0-1 .1-1.4.5-1.6 1.6-.9 3.6.4 5.2 1.9 2.4 4.3 3.9 7.2 4.4.9.2 1.7.1 2.3-.1.7-.2 1.6-1 1.8-1.8.2-.7.1-1.4 0-1.5-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5-1.3c1.4.8 3.2 1.3 5 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.4.9.9-3.3-.2-.3C3.7 14.5 3.2 13 3.2 11.4 3.2 6.8 7.1 3 12 3s8.8 3.8 8.8 8.5-4 8.7-8.8 8.7z"/></svg>
+      Quero agendar meu momento Mahyna
+    </a>
+  </div>
 </section>
 
 <footer>
-<p><strong>Mahyna — Saúde Feminina Premium</strong></p>
-<p>Onde o cuidado tem alma.</p>
-<p>@mahyna.care • Santo André/SP</p>
-<p>© 2026 Mahyna — Saúde Feminina Premium. Todos os direitos reservados.</p>
+  © 2026 Mahyna — Saúde Feminina Premium. Todos os direitos reservados.
 </footer>
-
-<a class="whatsapp" href="https://wa.me/5511958253691?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20atendimentos%20da%20Mahyna." target="_blank">WhatsApp</a>
 
 </body>
 </html>
